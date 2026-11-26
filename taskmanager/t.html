@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <Title>Task Manager</Title>
+        <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>    
+    </head>
+    <body>
+        
+        <div id = "display"></div>
+            <script type = "text/babel">
+                function App(){
+                    
+                    const maxq = 5;
+                    const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
+                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
+                    const [title, setTitle] = React.useState("");
+                    const [desc, setDesc] = React.useState("");
+
+                    const createTask = evt => {
+                        if(box.quantity >= maxq || title === "") return;
+                        const newTask = {title: title, description: desc, state: "todo"};
+                        setBox({
+                            ...box,
+                            quantity: box.quantity+1,
+                            tasks: [...box.tasks, newTask]
+                        })
+                        setTitle("");
+                        setDesc("");
+                    
+                    };
+                    
+                    return(
+                        <div>
+                            <div>
+                                <label>Task Name: </label>
+                                <input type = "text" value= {title} onChange = {evt => setTitle(evt.target.value)}/> 
+                            </div>
+                            <div>
+                                <label>Description: </label>
+                                <input type = "text" value= {desc} onChange = {evt => setDesc(evt.target.value)}/>
+                                <button onClick = {createTask}>Create</button>
+                            </div>
+
+                            <div>
+                                
+                                <p>{box.quantity} / {box.max}</p>
+
+                                
+                                <div>
+                                    <p>To Do</p>
+                                    {box.tasks.map((t,i)=>(
+                                    <div class = "taskcard" key={i}>
+                                        {t.title}, {t.description}
+                                        <select id = "states" name = " states">
+                                        <option value = "ToDo">To Do</option>
+                                        <option value = "InProgress">In Progress</option>
+                                        <option value = "done">Done</option>
+                                    </select>
+                                    
+                                    </div>
+                                    
+                                    
+
+                                    ))}
+                                </div>
+
+                                <div>
+                                    <p>In Progress</p>
+                                    {box.tasks.map((t,i)=>(
+                                    <div class = "taskcard" key={i}>{t.title}, {t.description} </div>
+                                    ))}
+                                </div>
+
+                                <div>
+                                    <p>Done</p>
+                                    {box.tasks.map((t,i)=>(
+                                    <div class = "taskcard" key={i}>{t.title}, {t.description} </div>
+                                    ))}
+                                </div>
+
+                            </div>
+                                
+                                
+                                
+
+
+                        </div>
+                    );
+                }
+                const rootElement = document.getElementById("display");
+                ReactDOM.createRoot(rootElement).render(<App />);
+            </script>
+       
+    </body>
+</html>
