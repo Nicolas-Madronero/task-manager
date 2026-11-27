@@ -14,9 +14,19 @@
                     
                     const maxq = 5;
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
-                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
+                    const [task, setTask] = React.useState({title: "", description: "", state: 0});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
+                    const [state, setState] = React.useState("")
+                    
+                    const switchState= (index, newState) => {
+                        setBox({
+                            ...box, 
+                            tasks: box.tasks.map((t,i) => 
+                                i === index ? {...t, state: newState} : t        
+                        )
+                        })
+                    }
 
                     const createTask = evt => {
                         if(box.quantity >= maxq || title === "") return;
@@ -50,20 +60,20 @@
                                 
                                 <div>
                                     <p>To Do</p>
-                                    {box.tasks.map((t,i)=>(
+                                    {box.tasks.map((t,i)=> t.state === "todo" ? (
                                     <div class = "taskcard" key={i}>
                                         {t.title}, {t.description}
-                                        <select id = "states" name = " states">
-                                        <option value = "ToDo">To Do</option>
-                                        <option value = "InProgress">In Progress</option>
-                                        <option value = "done">Done</option>
-                                    </select>
+                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                            <option value = "todo">To Do</option>
+                                            <option value = "inprogress">In Progress</option>
+                                            <option value = "done">Done</option>
+                                        </select>
+                                        <p>{t.state}</p>
                                     
-                                    </div>
-                                    
-                                    
+                                    </div>  
 
-                                    ))}
+                                    ) : 
+                                    <div>Hello World</div>)}
                                 </div>
 
                                 <div>
