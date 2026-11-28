@@ -13,10 +13,9 @@
                 function App(){
                     
                     const maxq = 5;
-                    const [deck, setDeck] = React.useState({boxes:[box, boxP, boxD]});
+                    
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
-                    const [boxP,  setBoxP] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
-                    const [boxD,  setBoxD] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
+                    
                     const [task, setTask] = React.useState({title: "", description: "", state: 0});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
@@ -34,7 +33,7 @@
 
                     const createTask = evt => {
                         if(box.quantity >= maxq || title === "") return;
-                        const newTask = {title: title, description: desc, state: "done"};
+                        const newTask = {title: title, description: desc, state: "todo"};
                         setBox({
                             ...box,
                             quantity: box.quantity+1,
