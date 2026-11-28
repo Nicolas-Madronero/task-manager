@@ -56,8 +56,6 @@
                             <div>
                                 
                                 <p>{box.quantity} / {box.max}</p>
-
-                                
                                 <div>
                                     <p>To Do</p>
                                     {box.tasks.map((t,i)=> t.state === "todo" ? (
@@ -76,6 +74,7 @@
                                     <div>Hello World</div>)}
                                 </div>
 
+                                <p>{box.quantity} / {box.max}</p>
                                 <div>
                                     <p>In Progress</p>
                                     {box.tasks.map((t,i)=>(
@@ -83,6 +82,7 @@
                                     ))}
                                 </div>
 
+                                <p>{box.quantity} / {box.max}</p>
                                 <div>
                                     <p>Done</p>
                                     {box.tasks.map((t,i)=>(
