@@ -13,12 +13,16 @@
                 function App(){
                     
                     const maxq = 5;
+                    const [deck, setDeck] = React.useState({boxes:[box, boxP, boxD]});
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
+                    const [boxP,  setBoxP] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
+                    const [boxD,  setBoxD] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
                     const [task, setTask] = React.useState({title: "", description: "", state: 0});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
                     
+
                     const switchState= (index, newState) => {
                         setBox({
                             ...box, 
@@ -58,20 +62,19 @@
                                 <p>{box.quantity} / {box.max}</p>
                                 <div>
                                     <p>To Do</p>
-                                    {box.tasks.map((t,i)=> t.state === "todo" ? (
+                                    {box.tasks.map((t,i)=> (t.state === "todo")? (
                                     <div class = "taskcard" key={i}>
-                                        {t.title}, {t.description}
+                                        {(t.state === "todo")? t.title : ""}, {(t.state === "todo") ? t.description : ""}
                                         <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inprogress">In Progress</option>
                                             <option value = "done">Done</option>
                                         </select>
-                                        <p>{t.state}</p>
+                                        
                                     
                                     </div>  
 
-                                    ) : 
-                                    <div>Hello World</div>)}
+                                    ): <p></p> )}
                                 </div>
 
                                 <p>{box.quantity} / {box.max}</p>
