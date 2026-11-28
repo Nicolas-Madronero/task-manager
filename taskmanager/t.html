@@ -34,7 +34,7 @@
 
                     const createTask = evt => {
                         if(box.quantity >= maxq || title === "") return;
-                        const newTask = {title: title, description: desc, state: "todo"};
+                        const newTask = {title: title, description: desc, state: "done"};
                         setBox({
                             ...box,
                             quantity: box.quantity+1,
@@ -67,30 +67,42 @@
                                         {(t.state === "todo")? t.title : ""}, {(t.state === "todo") ? t.description : ""}
                                         <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
                                             <option value = "todo">To Do</option>
-                                            <option value = "inprogress">In Progress</option>
+                                            <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
                                         </select>
-                                        
-                                    
                                     </div>  
-
                                     ): <p></p> )}
+
                                 </div>
 
                                 <p>{box.quantity} / {box.max}</p>
                                 <div>
                                     <p>In Progress</p>
-                                    {box.tasks.map((t,i)=>(
-                                    <div class = "taskcard" key={i}>{t.title}, {t.description} </div>
-                                    ))}
+                                    {box.tasks.map((t,i)=> (t.state === "inProgress")? (
+                                    <div class = "taskcard" key={i}>
+                                        {(t.state === "inProgress")? t.title : "inProgress"}, {(t.state === "inProgress") ? t.description : ""}
+                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                            <option value = "todo">To Do</option>
+                                            <option value = "inProgress">In Progress</option>
+                                            <option value = "done">Done</option>
+                                        </select>
+                                    </div>  
+                                    ): <p></p> )}
                                 </div>
 
                                 <p>{box.quantity} / {box.max}</p>
                                 <div>
                                     <p>Done</p>
-                                    {box.tasks.map((t,i)=>(
-                                    <div class = "taskcard" key={i}>{t.title}, {t.description} </div>
-                                    ))}
+                                    {box.tasks.map((t,i)=> (t.state === "done")? (
+                                    <div class = "taskcard" key={i}>
+                                        {(t.state === "done")? t.title : ""}, {(t.state === "done") ? t.description : ""}
+                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                            <option value = "todo">To Do</option>
+                                            <option value = "inProgress">In Progress</option>
+                                            <option value = "done">Done</option>
+                                        </select>
+                                    </div>  
+                                    ): <p></p> )}
                                 </div>
 
                             </div>
