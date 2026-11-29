@@ -15,7 +15,7 @@
                     const maxq = 5;
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
-                    
+                    const [rooms, setRoom] = React.useState({room1: 0, room2: 0, room3: 0});
                     const [task, setTask] = React.useState({title: "", description: "", state: 0});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
