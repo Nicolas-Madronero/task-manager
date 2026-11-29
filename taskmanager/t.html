@@ -15,8 +15,8 @@
                     const maxq = 5;
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
-                    const [rooms, setRoom] = React.useState({room1: 0, room2: 0, room3: 0});
-                    const [task, setTask] = React.useState({title: "", description: "", state: 0});
+                    const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
+                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
@@ -29,6 +29,7 @@
                                 i === index ? {...t, state: newState} : t        
                         )
                         })
+                        
                     }
 
                     const createTask = evt => {
@@ -39,6 +40,11 @@
                             quantity: box.quantity+1,
                             tasks: [...box.tasks, newTask]
                         })
+                        setRoom({
+                            ...rooms,
+                            quantities: {q1: rooms.quantities.q1+1, q2: rooms.quantities.q2, q3: rooms.quantities.q3}
+                        })
+                        
                         setTitle("");
                         setDesc("");
                     
@@ -58,7 +64,7 @@
 
                             <div>
                                 
-                                <p>{box.quantity} / {box.max}</p>
+                                <p>{rooms.quantities.q1} / {box.max}</p>
                                 <div>
                                     <p>To Do</p>
                                     {box.tasks.map((t,i)=> (t.state === "todo")? (
@@ -74,7 +80,7 @@
 
                                 </div>
 
-                                <p>{box.quantity} / {box.max}</p>
+                                <p>{rooms.quantities.q2} / {box.max}</p>
                                 <div>
                                     <p>In Progress</p>
                                     {box.tasks.map((t,i)=> (t.state === "inProgress")? (
@@ -89,7 +95,7 @@
                                     ): <p></p> )}
                                 </div>
 
-                                <p>{box.quantity} / {box.max}</p>
+                                <p>{rooms.quantities.q3} / {box.max}</p>
                                 <div>
                                     <p>Done</p>
                                     {box.tasks.map((t,i)=> (t.state === "done")? (
