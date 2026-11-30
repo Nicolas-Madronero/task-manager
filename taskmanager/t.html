@@ -16,7 +16,7 @@
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
                     const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
-                    const [task, setTask] = React.useState({title: "", description: "", prevState: "",state: ""});
+                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
@@ -35,8 +35,8 @@
                             ...rooms, 
                             quantities: {
                                 q1: (newState === "todo")? rooms.quantities.q1+1 :  (prev === "todo") ? rooms.quantities.q1-1 : rooms.quantities.q1,
-                                q2: (newState === "inProgress")? rooms.quantities.q2+1 : rooms.quantities.q2,
-                                q3: (newState === "done")? rooms.quantities.q3+1 : rooms.quantities.q3}
+                                q2: (newState === "inProgress")? rooms.quantities.q2+1 : (prev === "inProgress") ? rooms.quantities.q2-1 : rooms.quantities.q2,
+                                q3: (newState === "done")? rooms.quantities.q3+1 : (prev === "done") ? rooms.quantities.q3-1 : rooms.quantities.q3}
                         })
                         
                     }
@@ -94,8 +94,8 @@
                                     <p>In Progress</p>
                                     {box.tasks.map((t,i)=> (t.state === "inProgress")? (
                                     <div class = "taskcard" key={i}>
-                                        {(t.state === "inProgress")? t.title : "inProgress"}, {(t.state === "inProgress") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, t.value, evt.target.value)}>
+                                        {(t.state === "inProgress")? t.title : ""}, {(t.state === "inProgress") ? t.description : ""}
+                                        <select value = {t.state} onChange = {evt => switchState(i, t.state, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
@@ -110,7 +110,7 @@
                                     {box.tasks.map((t,i)=> (t.state === "done")? (
                                     <div class = "taskcard" key={i}>
                                         {(t.state === "done")? t.title : ""}, {(t.state === "done") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, t.value, evt.target.value)}>
+                                        <select value = {t.state} onChange = {evt => switchState(i, t.state, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
