@@ -16,18 +16,27 @@
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
                     const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
-                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
+                    const [task, setTask] = React.useState({title: "", description: "", prevState: "",state: ""});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
                     
 
-                    const switchState= (index, newState) => {
+                    const switchState= (index, prev, newState) => {
+                        
                         setBox({
                             ...box, 
                             tasks: box.tasks.map((t,i) => 
-                                i === index ? {...t, state: newState} : t        
-                        )
+                                i === index ? {...t, prevState: t.state, state: newState} : t        
+                            )
+                        })
+                        
+                        setRoom({
+                            ...rooms, 
+                            quantities: {
+                                q1: (newState === "todo")? rooms.quantities.q1+1 :  (prev === "todo") ? rooms.quantities.q1-1 : rooms.quantities.q1,
+                                q2: (newState === "inProgress")? rooms.quantities.q2+1 : rooms.quantities.q2,
+                                q3: (newState === "done")? rooms.quantities.q3+1 : rooms.quantities.q3}
                         })
                         
                     }
@@ -70,7 +79,7 @@
                                     {box.tasks.map((t,i)=> (t.state === "todo")? (
                                     <div class = "taskcard" key={i}>
                                         {(t.state === "todo")? t.title : ""}, {(t.state === "todo") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                        <select value = {t.state} onChange = {evt => switchState(i, t.value, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
@@ -86,7 +95,7 @@
                                     {box.tasks.map((t,i)=> (t.state === "inProgress")? (
                                     <div class = "taskcard" key={i}>
                                         {(t.state === "inProgress")? t.title : "inProgress"}, {(t.state === "inProgress") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                        <select value = {t.state} onChange = {evt => switchState(i, t.value, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
@@ -101,7 +110,7 @@
                                     {box.tasks.map((t,i)=> (t.state === "done")? (
                                     <div class = "taskcard" key={i}>
                                         {(t.state === "done")? t.title : ""}, {(t.state === "done") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, evt.target.value)}>
+                                        <select value = {t.state} onChange = {evt => switchState(i, t.value, evt.target.value)}>
                                             <option value = "todo">To Do</option>
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
