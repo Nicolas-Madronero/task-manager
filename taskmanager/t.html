@@ -16,11 +16,19 @@
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
                     const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
-                    const [task, setTask] = React.useState({title: "", description: "", state: ""});
+                    const [task, setTask] = React.useState({title: "", description: "", state: "", isEditing: false});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
                     
+                    const editTitle = (index) => {
+                        setBox({
+                            ...box,
+                            tasks: box.tasks.map((t,i) =>
+                                i === index ? {...t, isEditing: !t.isEditing} : t
+                            )
+                        })
+                    }
 
                     const switchState= (index, prev, newState) => {
                         
@@ -43,7 +51,7 @@
 
                     const createTask = evt => {
                         if(box.quantity >= maxq || title === "") return;
-                        const newTask = {title: title, description: desc, state: "todo"};
+                        const newTask = {title: title, description: desc, state: "todo", isEditing: false};
                         setBox({
                             ...box,
                             quantity: box.quantity+1,
@@ -84,6 +92,15 @@
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
                                         </select>
+                                        <button onClick= {() => editTitle(i)}>Edit Title</button><br></br>
+                                        {(t.isEditing == true) ? (
+                                        <div>
+                                            <label>Add description:</label>
+                                            <input type = "text" value = {title} onChange = {evt => setTitle(evt.target.value)}/>
+                                        </div>
+                                        ) : <p></p>}
+
+
                                     </div>  
                                     ): <p></p> )}
 
