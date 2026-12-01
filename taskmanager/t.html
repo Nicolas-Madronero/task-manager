@@ -23,32 +23,14 @@
 
                     const [newTitle, setNewTitle] = React.useState("");
 
-                    const applyChanges = (index) => {
-                        setBox({
-                            ...box, 
-                            tasks: box.tasks.map((t,i)=>
-                                i === index ? {title: newTitle, edited: !t.edited,...t, ...t} : t
-                        )
-                        
-                        })
-                        
-                    }
                     
-                    const editTitle = (index) => {
-                        setBox({
-                            ...box,
-                            tasks: box.tasks.map((t,i) =>
-                                i === index ? { ...t, edited: false, isEditing: !t.isEditing} : t
-                            )
-                        })
-                    }
 
                     const switchState= (index, prev, newState) => {
                         
                         setBox({
                             ...box, 
                             tasks: box.tasks.map((t,i) => 
-                                i === index ? {...t, prevState: t.state, state: newState, ...t} : t        
+                                i === index ? {...t, prevState: t.state, state: newState} : t        
                             )
                         })
                         
@@ -64,7 +46,7 @@
 
                     const createTask = evt => {
                         if(box.quantity >= maxq || title === "") return;
-                        const newTask = {title: title, edited: false, description: desc, state: "todo", isEditing: false};
+                        const newTask = {title: title, description: desc, state: "todo"};
                         setBox({
                             ...box,
                             quantity: box.quantity+1,
@@ -105,22 +87,7 @@
                                             <option value = "inProgress">In Progress</option>
                                             <option value = "done">Done</option>
                                         </select>
-                                        <button onClick= {() => editTitle(i)}>Edit Title</button><br></br>
-                                        {(t.isEditing == true) ? (
-                                        <div>
-                                            <label>Add description:</label>
-                                            <input type = "text" value = {newTitle} onChange = {evt => setNewTitle(evt.target.value)}/>
-                                            <button onClick = {() => editTitle(i)}>Cancel</button>
-                                            <button onClick = {() => applyChanges(i)}>Apply Changes</button><br></br>
-                                            
-                                            
-                                            
-                                            
-                                        </div>
-                                        ) : <p></p>}
                                         
-                                       
-
 
                                     </div>  
                                     ): <p></p> )}
