@@ -16,10 +16,19 @@
                     
                     const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
                     const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
-                    const [task, setTask] = React.useState({title: "", description: "", state: "", isEditing: false});
+                    const [task, setTask] = React.useState({title: "", description: "", prevState: "", state: "", isEditing: false});
                     const [title, setTitle] = React.useState("");
                     const [desc, setDesc] = React.useState("");
                     const [state, setState] = React.useState("")
+
+                    const applyCahnges = (index) => {
+                        setBox({
+                            ...box, 
+                            tasks: box.tasks.map((t,i)=>
+                                i === index ? {title: title, ...t} : t
+                        )
+                        })
+                    }
                     
                     const editTitle = (index) => {
                         setBox({
@@ -97,6 +106,8 @@
                                         <div>
                                             <label>Add description:</label>
                                             <input type = "text" value = {title} onChange = {evt => setTitle(evt.target.value)}/>
+                                            <button onClick = {() => editTitle(i)}>Cancel</button>
+                                            <button onClick = {() => applyChanges(i)}>Apply Changes</button>
                                         </div>
                                         ) : <p></p>}
 
