@@ -23,6 +23,24 @@
 
                     const [newTitle, setNewTitle] = React.useState("");
 
+                    const deleteTask = (index) => {
+                        setRooms({
+                            ...rooms,
+                            quantities: {
+                                q1: (box.tasks[index].state === "todo") ? rooms.quantities.q1 - 1 : rooms.quantities.q1,
+                                q2: (box.tasks[index].state === "inProgress") ? rooms.quantities.q2 - 1 : rooms.quantities.q2,
+                                q3: (box.tasks[index].state === "done") ? rooms.quantities.q3 - 1 : rooms.quantities.q3
+                            }
+                        });
+                        
+                        setBox({
+                            ...box,
+                            quantity: box.quantity - 1,
+                            tasks: box.tasks.filter((t, i) => i !== index)
+                        });
+                        
+                    };
+
                     const startEdit= (index) => {
                         setNewTitle(box.tasks[index].title);   // pre-fill with current title
                         setBox({
@@ -127,6 +145,11 @@
                             </div>
                         ) : null}
                     </div>
+
+                    {/*Deletion Block*/}
+                    <div>
+                        <button onClick={() => deleteTask(i)}>Delete</button>
+                    </div>
                 </div>
             ) : null)}
         </div>
@@ -160,36 +183,36 @@
             ) : null)}
         </div>
 
-        {/* Done Block */}
-        <p>{rooms.quantities.q3} / {box.max}</p>
-        <div>
-            <p>Done</p>
-            {box.tasks.map((t, i) => t.state === "done" ? (
-                <div className="taskcard" key={i}>
-                    {t.title}, {t.description}
-                    <select value={t.state} onChange={evt => switchState(i, t.state, evt.target.value)}>
-                        <option value="todo">To Do</option>
-                        <option value="inProgress">In Progress</option>
-                        <option value="done">Done</option>
-                    </select>
+                                    {/* Done Block */}
+                                    <p>{rooms.quantities.q3} / {box.max}</p>
+                                    <div>
+                                        <p>Done</p>
+                                        {box.tasks.map((t, i) => t.state === "done" ? (
+                                            <div className="taskcard" key={i}>
+                                                {t.title}, {t.description}
+                                                <select value={t.state} onChange={evt => switchState(i, t.state, evt.target.value)}>
+                                                    <option value="todo">To Do</option>
+                                                    <option value="inProgress">In Progress</option>
+                                                    <option value="done">Done</option>
+                                                </select>
 
-                    {/* Edition Block */}
-                    <div>
-                        <button onClick={() => startEdit(i)}>Edit Title</button>
-                        {t.isEditing ? (
-                            <div>
-                                <label>New title: </label>
-                                <input type="text" value={newTitle} onChange={evt => setNewTitle(evt.target.value)} />
-                                <button onClick={() => cancelEdit(i)}>Cancel</button>
-                                <button onClick={() => applyChanges(i)}>Apply Changes</button>
+                                                {/* Edition Block */}
+                                                <div>
+                                                    <button onClick={() => startEdit(i)}>Edit Title</button>
+                                                    {t.isEditing ? (
+                                                        <div>
+                                                            <label>New title: </label>
+                                                            <input type="text" value={newTitle} onChange={evt => setNewTitle(evt.target.value)} />
+                                                            <button onClick={() => cancelEdit(i)}>Cancel</button>
+                                                            <button onClick={() => applyChanges(i)}>Apply Changes</button>
+                                                        </div>
+                                                    ) : null}
+                                                </div>
+                                            </div>
+                                        ) : null)}
+                                    </div>
+                                </div>
                             </div>
-                        ) : null}
-                    </div>
-                </div>
-            ) : null)}
-        </div>
-    </div>
-</div>
                     );
                 }
                 const rootElement = document.getElementById("display");
