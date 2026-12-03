@@ -23,7 +23,7 @@
 
                     const [newTitle, setNewTitle] = React.useState("");
 
-                    const editTitle = (index) => {
+                    const startEdit= (index) => {
                         setNewTitle(box.tasks[index].title);   // pre-fill with current title
                         setBox({
                             ...box,
@@ -55,7 +55,7 @@
                         setBox({
                             ...box, 
                             tasks: box.tasks.map((t,i) => 
-                                i === index ? {...t, prevState: t.state, state: newState} : t        
+                                i === index ? {...t, prevState: t.state, state: newState, isEditing: false} : t        
                             )
                         })
                         
@@ -88,88 +88,108 @@
                     };
                     
                     return(
-                        <div>
+                        
+                       <div>
+    {/* Input Block */}
+    <div>
+        <label>Task Name: </label>
+        <input type="text" value={title} onChange={evt => setTitle(evt.target.value)} />
+    </div>
+    <div>
+        <label>Description: </label>
+        <input type="text" value={desc} onChange={evt => setDesc(evt.target.value)} />
+        <button onClick={createTask}>Create</button>
+    </div>
+
+    <div>
+        {/* ToDo Block */}
+        <p>{rooms.quantities.q1} / {box.max}</p>
+        <div>
+            <p>To Do</p>
+            {box.tasks.map((t, i) => t.state === "todo" ? (
+                <div className="taskcard" key={i}>
+                    {t.title}, {t.description}
+                    <select value={t.state} onChange={evt => switchState(i, t.state, evt.target.value)}>
+                        <option value="todo">To Do</option>
+                        <option value="inProgress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+
+                    {/* Edition Block */}
+                    <div>
+                        <button onClick={() => startEdit(i)}>Edit Title</button>
+                        {t.isEditing ? (
                             <div>
-                                <label>Task Name: </label>
-                                <input type = "text" value= {title} onChange = {evt => setTitle(evt.target.value)}/> 
+                                <label>New title: </label>
+                                <input type="text" value={newTitle} onChange={evt => setNewTitle(evt.target.value)} />
+                                <button onClick={() => cancelEdit(i)}>Cancel</button>
+                                <button onClick={() => applyChanges(i)}>Apply Changes</button>
                             </div>
+                        ) : null}
+                    </div>
+                </div>
+            ) : null)}
+        </div>
+
+        {/* In Progress Block */}
+        <p>{rooms.quantities.q2} / {box.max}</p>
+        <div>
+            <p>In Progress</p>
+            {box.tasks.map((t, i) => t.state === "inProgress" ? (
+                <div className="taskcard" key={i}>
+                    {t.title}, {t.description}
+                    <select value={t.state} onChange={evt => switchState(i, t.state, evt.target.value)}>
+                        <option value="todo">To Do</option>
+                        <option value="inProgress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+
+                    {/* Edition Block */}
+                    <div>
+                        <button onClick={() => startEdit(i)}>Edit Title</button>
+                        {t.isEditing ? (
                             <div>
-                                <label>Description: </label>
-                                <input type = "text" value= {desc} onChange = {evt => setDesc(evt.target.value)}/>
-                                <button onClick = {createTask}>Create</button>
+                                <label>New title: </label>
+                                <input type="text" value={newTitle} onChange={evt => setNewTitle(evt.target.value)} />
+                                <button onClick={() => cancelEdit(i)}>Cancel</button>
+                                <button onClick={() => applyChanges(i)}>Apply Changes</button>
                             </div>
+                        ) : null}
+                    </div>
+                </div>
+            ) : null)}
+        </div>
 
+        {/* Done Block */}
+        <p>{rooms.quantities.q3} / {box.max}</p>
+        <div>
+            <p>Done</p>
+            {box.tasks.map((t, i) => t.state === "done" ? (
+                <div className="taskcard" key={i}>
+                    {t.title}, {t.description}
+                    <select value={t.state} onChange={evt => switchState(i, t.state, evt.target.value)}>
+                        <option value="todo">To Do</option>
+                        <option value="inProgress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+
+                    {/* Edition Block */}
+                    <div>
+                        <button onClick={() => startEdit(i)}>Edit Title</button>
+                        {t.isEditing ? (
                             <div>
-                                
-                                <p>{rooms.quantities.q1} / {box.max}</p>
-                                <div>
-                                    <p>To Do</p>
-                                    {box.tasks.map((t,i)=> (t.state === "todo")? (
-                                    <div className = "taskcard" key={i}>
-                                        {(t.state === "todo")? t.title : ""}, {(t.state === "todo") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, t.state, evt.target.value)}>
-                                            <option value = "todo">To Do</option>
-                                            <option value = "inProgress">In Progress</option>
-                                            <option value = "done">Done</option>
-                                        </select>
-                                        <div>
-                                            <button onClick= {() => editTitle(i)}>Edit Title</button><br></br>
-                                                {(t.isEditing == true) ? (
-                                            <div>
-                                                <label>Add description:</label>
-                                                <input type = "text" value = {newTitle} onChange = {evt => setNewTitle(evt.target.value)}/>
-                                                <button onClick = {() => cancelEdit(i)}>Cancel</button>
-                                                <button onClick = {() => applyChanges(i)}>Apply Changes</button><br></br>
-                                    
-                                            </div> 
-                                        ) : null} 
-                                        </div>
-                                    </div>
-                                    ): <p></p> )}
-
-                                </div>
-
-                                <p>{rooms.quantities.q2} / {box.max}</p>
-                                <div>
-                                    <p>In Progress</p>
-                                    {box.tasks.map((t,i)=> (t.state === "inProgress")? (
-                                    <div class = "taskcard" key={i}>
-                                        {(t.state === "inProgress")? t.title : ""}, {(t.state === "inProgress") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, t.state, evt.target.value)}>
-                                            <option value = "todo">To Do</option>
-                                            <option value = "inProgress">In Progress</option>
-                                            <option value = "done">Done</option>
-                                        </select>
-                                    </div>  
-                                    ): <p></p> )}
-                                </div>
-
-                                <p>{rooms.quantities.q3} / {box.max}</p>
-                                <div>
-                                    <p>Done</p>
-                                    {box.tasks.map((t,i)=> (t.state === "done")? (
-                                    <div class = "taskcard" key={i}>
-                                        {(t.state === "done")? t.title : ""}, {(t.state === "done") ? t.description : ""}
-                                        <select value = {t.state} onChange = {evt => switchState(i, t.state, evt.target.value)}>
-                                            <option value = "todo">To Do</option>
-                                            <option value = "inProgress">In Progress</option>
-                                            <option value = "done">Done</option>
-                                        </select>
-                                    </div>  
-
-                                    ): <p></p> )}
-
-                                    
-                                
-                                </div>
-
+                                <label>New title: </label>
+                                <input type="text" value={newTitle} onChange={evt => setNewTitle(evt.target.value)} />
+                                <button onClick={() => cancelEdit(i)}>Cancel</button>
+                                <button onClick={() => applyChanges(i)}>Apply Changes</button>
                             </div>
-                                
-                                
-                                
-
-
-                        </div>
+                        ) : null}
+                    </div>
+                </div>
+            ) : null)}
+        </div>
+    </div>
+</div>
                     );
                 }
                 const rootElement = document.getElementById("display");
