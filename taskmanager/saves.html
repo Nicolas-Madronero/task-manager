@@ -33,3 +33,22 @@ const applyChanges = (index) => {
                                             
                                         </div>
                                         ) : <p></p>}
+
+
+const deleteTask = (index) => {
+                        setRooms({
+                            ...rooms,
+                            quantities: {
+                                q1: (box.tasks[index].state === "todo") ? rooms.quantities.q1 - 1 : rooms.quantities.q1,
+                                q2: (box.tasks[index].state === "inProgress") ? rooms.quantities.q2 - 1 : rooms.quantities.q2,
+                                q3: (box.tasks[index].state === "done") ? rooms.quantities.q3 - 1 : rooms.quantities.q3
+                            }
+                        });
+                        
+                        setBox({
+                            ...box,
+                            quantity: box.quantity - 1,
+                            tasks: box.tasks.filter((t, i) => i !== index)
+                        });
+                        
+                    };

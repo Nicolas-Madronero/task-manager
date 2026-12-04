@@ -24,22 +24,14 @@
                     const [newTitle, setNewTitle] = React.useState("");
 
                     const deleteTask = (index) => {
-                        setRooms({
-                            ...rooms,
-                            quantities: {
-                                q1: (box.tasks[index].state === "todo") ? rooms.quantities.q1 - 1 : rooms.quantities.q1,
-                                q2: (box.tasks[index].state === "inProgress") ? rooms.quantities.q2 - 1 : rooms.quantities.q2,
-                                q3: (box.tasks[index].state === "done") ? rooms.quantities.q3 - 1 : rooms.quantities.q3
-                            }
-                        });
-                        
                         setBox({
                             ...box,
                             quantity: box.quantity - 1,
                             tasks: box.tasks.filter((t, i) => i !== index)
                         });
-                        
                     };
+
+                    const countIn = key => box.tasks.filter(t => t.state === key).length;
 
                     const startEdit= (index) => {
                         setNewTitle(box.tasks[index].title);   // pre-fill with current title
@@ -121,7 +113,7 @@
 
     <div>
         {/* ToDo Block */}
-        <p>{rooms.quantities.q1} / {box.max}</p>
+        <p>{countIn("todo")} / {box.max}</p>
         <div>
             <p>To Do</p>
             {box.tasks.map((t, i) => t.state === "todo" ? (
@@ -198,7 +190,7 @@
 
                                                 {/* Edition Block */}
                                                 <div>
-                                                    <button onClick={() => startEdit(i)}>Edit Title</button>
+                                                    <button onClick={() => startEdit(i, t.state)}>Edit Title</button>
                                                     {t.isEditing ? (
                                                         <div>
                                                             <label>New title: </label>
