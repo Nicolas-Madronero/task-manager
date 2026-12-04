@@ -14,7 +14,7 @@
                     
                     const maxq = 5;
                     
-                    const [box,  setBox] = React.useState({empty: false, quantity: 0, max: maxq, id: "", tasks: []});
+                    
                     const [rooms, setRoom] = React.useState({ids: {room1: "todo", room2: "inProgress", room3: "done"}, quantities: {q1: 0, q2: 0, q3: 0}});
                     const [task, setTask] = React.useState({title: "", edited: false, description: "", prevState: "", state: "", isEditing: false});
                     const [title, setTitle] = React.useState("");
@@ -22,6 +22,28 @@
                     const [state, setState] = React.useState("");
 
                     const [newTitle, setNewTitle] = React.useState("");
+
+                    const STORAGE_KEY = "taskManagerBox";
+
+                    const loadBox = () => {
+                        try {
+                            const saved = localStorage.getItem(STORAGE_KEY);
+                            if (saved) return JSON.parse(saved);
+                        } catch (e) {
+                            console.error("Could not load tasks:", e);
+                        }
+                        return { empty: false, quantity: 0, max: maxq, id: "", tasks: [] };
+                    };
+                    
+                    const [box,  setBox] = React.useState(loadBox);
+
+                    React.useEffect(() => {
+                        try {
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(box));
+                        } catch (e) {
+                            console.error("Could not save tasks:", e);
+                        }
+                    }, [box]);
 
                     const deleteTask = (index) => {
                         setBox({
