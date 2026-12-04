@@ -142,12 +142,13 @@
                     <div>
                         <button onClick={() => deleteTask(i)}>Delete</button>
                     </div>
+
                 </div>
             ) : null)}
         </div>
 
         {/* In Progress Block */}
-        <p>{rooms.quantities.q2} / {box.max}</p>
+        <p>{countIn("inProgress")} / {box.max}</p>
         <div>
             <p>In Progress</p>
             {box.tasks.map((t, i) => t.state === "inProgress" ? (
@@ -171,12 +172,16 @@
                             </div>
                         ) : null}
                     </div>
+                    {/*Deletion Block*/}
+                    <div>
+                        <button onClick={() => deleteTask(i)}>Delete</button>
+                    </div>
                 </div>
             ) : null)}
         </div>
 
                                     {/* Done Block */}
-                                    <p>{rooms.quantities.q3} / {box.max}</p>
+                                    <p>{countIn("done")} / {box.max}</p>
                                     <div>
                                         <p>Done</p>
                                         {box.tasks.map((t, i) => t.state === "done" ? (
@@ -200,6 +205,10 @@
                                                         </div>
                                                     ) : null}
                                                 </div>
+                                                {/*Deletion Block*/}
+                                                    <div>
+                                                        <button onClick={() => deleteTask(i)}>Delete</button>
+                                                    </div>
                                             </div>
                                         ) : null)}
                                     </div>
