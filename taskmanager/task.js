@@ -40,7 +40,7 @@ function App() {
     const countIn = key => box.tasks.filter(t => t.state === key).length;
 
     const createTask = () => {
-        if (box.quantity >= maxq || title === "") return;
+        if (title === "") return;
         const newTask = { title: title, description: desc, state: "todo" };
         setBox({ ...box, quantity: box.quantity + 1, tasks: [...box.tasks, newTask] });
         setTitle("");
@@ -106,7 +106,7 @@ function App() {
     return h("div", { className: "app" },
         h("div", { className: "top" },
             h("h1", null, "Task Manager"),
-            h("span", { className: "total" }, box.quantity + " / " + box.max + " tasks")
+            h("span", { className: "total" }, box.quantity + " tasks")
         ),
 
         h("div", { className: "form" },
@@ -116,7 +116,7 @@ function App() {
             h("label", { className: "field" }, "Description",
                 h("textarea", { value: desc, onChange: evt => setDesc(evt.target.value) })
             ),
-            h("button", { className: "primary", onClick: createTask, disabled: box.quantity >= maxq }, "Create task")
+            h("button", { className: "primary", onClick: createTask}, "Create task")
         ),
 
         h("div", { className: "board" }, columns.map(renderColumn))
