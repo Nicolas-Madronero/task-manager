@@ -7,13 +7,15 @@
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
-<link rel="stylesheet" type="text/css" href="t.css">
+<link rel="stylesheet" type="text/css" href="task.css">
 </head>
 <body>
 <div id="display"></div>
 
 <script type="text/babel">
-function App() {
+    
+
+    function App() {
     const maxq = 5;
     const STORAGE_KEY = "taskManagerBox";
 
@@ -53,7 +55,7 @@ function App() {
     const countIn = key => box.tasks.filter(t => t.state === key).length;
 
     const createTask = () => {
-        if (box.quantity >= maxq || title === "") return;
+        if (title === "") return;
         const newTask = { title: title, description: desc, state: "todo" };
         setBox({ ...box, quantity: box.quantity + 1, tasks: [...box.tasks, newTask] });
         setTitle("");
@@ -83,7 +85,7 @@ function App() {
         <div className="app">
             <div className="top">
                 <h1>Task Manager</h1>
-                <span className="total">{box.quantity} / {box.max} tasks</span>
+                <span className="total">{box.quantity} tasks</span>
             </div>
 
             <div className="form">
@@ -93,7 +95,7 @@ function App() {
                 <label className="field">Description
                     <textarea value={desc} onChange={evt => setDesc(evt.target.value)} />
                 </label>
-                <button className="primary" onClick={createTask} disabled={box.quantity >= maxq}>
+                <button className="primary" onClick={createTask}>
                     Create task
                 </button>
             </div>
@@ -143,6 +145,7 @@ function App() {
 }
 
 ReactDOM.createRoot(document.getElementById("display")).render(<App />);
+
 </script>
 </body>
 </html>
